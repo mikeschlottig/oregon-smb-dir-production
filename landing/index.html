@@ -1,0 +1,434 @@
+<title>Oregon SMB Directory</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a county-map ledger. Serif hero over a mock listing card built from real data files, then the
+   pipeline, the category chart drawn from the data, value cards with measured numbers, the stack, the limits.
+   Tokens are the project's own (src/styles/tokens.css, Oregon pine, river, sage, copper, stone). Dark values are
+   derived from the same hues so both themes read as one product. */
+:root {
+  --stone: #F4F1EB;
+  --stone-2: #EAE6DC;
+  --card: #FBFAF6;
+  --pine: #1A3329;
+  --river: #2A6049;
+  --sage: #506E60;
+  --copper: #B05526;
+  --copper-lt: #F0C4A0;
+  --sky: #D4E8DF;
+  --border: #DDE4DC;
+  --ink: #1A3329;
+  --ink-2: #3F5A4E;
+  --ink-3: #5C7669;
+  --bar: #2A6049;
+  --bar-misc: #8A9A90;
+  --serif: "Playfair Display", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --radius: 14px;
+  --shadow: 0 1px 0 rgba(26, 51, 41, 0.05), 0 12px 30px -16px rgba(26, 51, 41, 0.28);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --stone: #0F1A15; --stone-2: #15221C; --card: #17241E;
+    --pine: #E7EEE9; --river: #7CC2A6; --sage: #9DB5A7; --copper: #F0A478; --copper-lt: #F0C4A0;
+    --sky: #1E3A30; --border: #2A3D35;
+    --ink: #E7EEE9; --ink-2: #BFD0C5; --ink-3: #8FA598;
+    --bar: #5FAE8E; --bar-misc: #5E6F66;
+    --shadow: 0 1px 0 rgba(0,0,0,0.35), 0 12px 30px -16px rgba(0,0,0,0.7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --stone: #0F1A15; --stone-2: #15221C; --card: #17241E;
+  --pine: #E7EEE9; --river: #7CC2A6; --sage: #9DB5A7; --copper: #F0A478; --copper-lt: #F0C4A0;
+  --sky: #1E3A30; --border: #2A3D35;
+  --ink: #E7EEE9; --ink-2: #BFD0C5; --ink-3: #8FA598;
+  --bar: #5FAE8E; --bar-misc: #5E6F66;
+  --shadow: 0 1px 0 rgba(0,0,0,0.35), 0 12px 30px -16px rgba(0,0,0,0.7);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--stone);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; border-radius: 6px; }
+.eyebrow { font: 600 12px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--river); }
+code, .mono { font-family: var(--mono); font-size: 0.85em; }
+code { background: var(--sky); color: var(--pine); padding: 1px 6px; border-radius: 5px; }
+
+/* top bar */
+.bar { border-bottom: 1px solid var(--border); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+.brand { font: 700 21px/1 var(--serif); letter-spacing: -0.01em; color: var(--pine); }
+.brand em { color: var(--copper); font-style: italic; font-weight: 600; }
+.bar-link { font: 500 14px/1 var(--sans); color: var(--ink-2); text-decoration: none; }
+.bar-link:hover { color: var(--copper); }
+
+/* hero */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 72px 64px; }
+.hero h1 { font-size: clamp(40px, 6vw, 70px); line-height: 1.04; margin-top: 18px; color: var(--pine); }
+.hero h1 em { color: var(--copper); font-style: italic; font-weight: 500; }
+.lede { margin-top: 24px; font-size: 18px; color: var(--ink-2); max-width: 54ch; }
+.cta-row { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 20px; border-radius: 999px;
+  font: 600 15px/1 var(--sans); text-decoration: none;
+  background: var(--river); color: #FFFFFF;
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { background: var(--pine); transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--pine); border: 1px solid var(--border); }
+.btn.ghost:hover { border-color: var(--copper); color: var(--copper); background: transparent; }
+:root[data-theme="dark"] .btn:not(.ghost) { color: #0F1A15; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn:not(.ghost) { color: #0F1A15; } }
+
+/* the mock listing card, built from real data file names */
+.drawer-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  min-width: 0;
+}
+.drawer-head {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+  font: 600 11px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3);
+}
+.drawer-card ol { list-style: none; margin: 0; padding: 0; }
+.drawer-card li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center;
+  padding: 12px 18px; border-bottom: 1px dashed var(--border);
+}
+.drawer-card li:last-child { border-bottom: 0; }
+.fname { font: 500 13.5px/1.35 var(--mono); color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+.fmeta { grid-column: 1 / -1; font-size: 12.5px; color: var(--ink-3); }
+.tag {
+  font: 600 10.5px/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 5px 8px; border-radius: 6px; white-space: nowrap; background: var(--sky); color: var(--pine);
+}
+.tag.copper { background: var(--copper-lt); color: #6B2E10; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag.copper { background: #3A2519; color: var(--copper-lt); } }
+:root[data-theme="dark"] .tag.copper { background: #3A2519; color: var(--copper-lt); }
+
+/* stats strip */
+.stats { border-block: 1px solid var(--border); background: var(--stone-2); }
+.stats .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { padding: 28px 20px 26px; border-left: 1px solid var(--border); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat b { display: block; font: 600 clamp(30px, 3.6vw, 42px)/1 var(--serif); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--pine); }
+.stat:nth-child(2) b { color: var(--copper); }
+.stat span { display: block; margin-top: 8px; font-size: 13.5px; color: var(--ink-2); }
+
+/* sections */
+section.block .wrap { padding-block: 88px 0; }
+.sec-head { display: grid; gap: 14px; max-width: 64ch; margin-bottom: 40px; }
+.sec-head h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.08; color: var(--pine); }
+.sec-head p { color: var(--ink-2); font-size: 17px; }
+
+/* pipeline: a real sequence, so it is numbered */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--pine); }
+.step { padding: 22px 22px 8px 0; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.step + .step { padding-left: 22px; border-left: 1px solid var(--border); }
+.step .n { font: 600 13px/1 var(--mono); color: var(--copper); }
+.step h3 { font-size: 22px; line-height: 1.2; color: var(--pine); }
+.step p { color: var(--ink-2); font-size: 15px; }
+.step ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; display: grid; gap: 4px; }
+
+/* chart */
+.chart-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+.chart-card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.chart-card h3 { font-size: 22px; color: var(--pine); }
+.chart-card .src { font-size: 12.5px; color: var(--ink-3); }
+.bars { display: grid; gap: 9px; }
+.bar-row { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr) 56px; gap: 14px; align-items: center; }
+.bar-row .lbl { font-size: 14px; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+.track { height: 10px; background: var(--stone-2); border-radius: 99px; overflow: hidden; }
+.fill { height: 100%; background: var(--bar); border-radius: 99px; }
+.fill.misc { background: var(--bar-misc); }
+.bar-row .v { text-align: right; font: 600 14px/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--pine); }
+
+/* value cards */
+.values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.value { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.value .big { font: 600 40px/1 var(--serif); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--river); }
+.value .big.copper { color: var(--copper); }
+.value h3 { font-size: 21px; line-height: 1.2; color: var(--pine); }
+.value p { color: var(--ink-2); font-size: 15px; }
+/* feature card uses fixed colours in both themes, so its text never inherits the page ink */
+.value.feature { background: #1A3329; border-color: #1A3329; }
+.value.feature h3 { color: #F4F1EB; }
+.value.feature p { color: #D5E0D9; }
+.value.feature .big { color: #F0C4A0; }
+.value.feature code { background: #2A4A3E; color: #F4F1EB; }
+
+/* stack + limits */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; display: grid; gap: 14px; align-content: start; background: var(--card); min-width: 0; }
+.panel h3 { font-size: 22px; color: var(--pine); }
+.panel > p { color: var(--ink-2); font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--sky); color: var(--pine); padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+.limits { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.limits li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; font-size: 14.5px; color: var(--ink-2); }
+.limits li::before { content: ""; width: 10px; height: 10px; margin-top: 7px; border-radius: 3px; background: var(--copper); }
+
+/* closing */
+.closer .wrap { padding-block: 96px 88px; }
+.closer-inner { border-top: 2px solid var(--river); padding-top: 40px; display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 32px; align-items: end; }
+.closer h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; color: var(--pine); }
+.closer h2 em { color: var(--copper); font-style: italic; font-weight: 500; }
+footer { border-top: 1px solid var(--border); }
+footer .wrap { padding-block: 22px; font-size: 12.5px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+
+/* responsive */
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 48px; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .step, .step + .step { padding-left: 0; border-left: 0; }
+  .step + .step { border-top: 1px solid var(--border); }
+  .closer-inner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .stats .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { padding: 22px 0 20px 16px; }
+  .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .values { grid-template-columns: minmax(0, 1fr); }
+  .bar-row { grid-template-columns: minmax(0, 1fr) 48px; }
+  .bar-row .lbl { grid-column: 1 / -1; }
+  .bar-row .track { grid-column: 1; }
+  .chart-card { padding: 20px; }
+  section.block .wrap { padding-block: 64px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <span class="brand">Oregon <em>SMB</em> Directory</span>
+    <a class="bar-link" href="https://oregonsmbdirectory.com/" target="_blank" rel="noopener">oregonsmbdirectory.com ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Local businesses, sorted by city and trade</p>
+        <h1>10,168 Oregon businesses, <em>listed by city and trade.</em></h1>
+        <p class="lede">The Oregon SMB Directory covers 29 city and niche groups, from contractors and plumbers to chiropractors and real estate agents. Each listing carries a public Google rating and review count, so a visitor can compare local options before making a call.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://oregonsmbdirectory.com/" target="_blank" rel="noopener">Visit the directory →</a>
+          <a class="btn ghost" href="#how">How the data is built</a>
+        </div>
+      </div>
+
+      <div class="drawer-card" role="img" aria-label="Sample data files, one per city and category, from the directory's source folder">
+        <div class="drawer-head"><span>src/data/businesses</span><span>one file per group</span></div>
+        <ol>
+          <li><span class="fname">portland__construction-home-services.json</span><span class="tag">json</span><span class="fmeta">Portland · construction and home services</span></li>
+          <li><span class="fname">bend__health-medical.json</span><span class="tag">json</span><span class="fmeta">Bend · health and medical</span></li>
+          <li><span class="fname">albany__automotive.json</span><span class="tag">json</span><span class="fmeta">Albany · automotive</span></li>
+          <li><span class="fname">medford-legal.json</span><span class="tag copper">niche</span><span class="fmeta">Medford · legal services, no category in the filename</span></li>
+          <li><span class="fname">grants-pass-chiropractic.json</span><span class="tag copper">niche</span><span class="fmeta">Grants Pass · chiropractic, no category in the filename</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Directory totals">
+    <div class="wrap">
+      <div class="stat"><b>10,168</b><span>business listings in the data</span></div>
+      <div class="stat"><b>4.59</b><span>mean Google rating across 10,149 rated listings</span></div>
+      <div class="stat"><b>2,091,584</b><span>reviews, summed across 10,148 listings</span></div>
+      <div class="stat"><b>161</b><span>data files, one per city and trade group</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-h">Three steps from data file to page.</h2>
+        <p>The listings are plain JSON in the project. The site is built ahead of time, so every page loads from the edge.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="n">01 · Collect</span>
+          <h3>One data file per group</h3>
+          <p>Each city and trade combination is a JSON file in <code>src/data/businesses</code>, with one record per business.</p>
+          <ul><li>161 files</li><li>10,168 records</li><li>Name, category, rating and review count per record</li></ul>
+        </div>
+        <div class="step">
+          <span class="n">02 · Build</span>
+          <h3>Astro writes the pages</h3>
+          <p>Astro 6 builds static pages into <code>./dist</code>. Each listing sits on a page of its own.</p>
+          <ul><li>Astro ^6.2.2</li><li>React ^18.3.1 for interactive parts</li><li>Tailwind CSS ^3.4.17</li></ul>
+        </div>
+        <div class="step">
+          <span class="n">03 · Serve</span>
+          <h3>Cloudflare serves the files</h3>
+          <p>A Cloudflare Worker serves the built files from the network edge. One route runs a Worker script, for analytics only.</p>
+          <ul><li>Wrangler 4.105.0</li><li>Assets served from <code>./dist</code></li><li>Analytics relay at <code>/lv-relay/*</code></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="chart-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What is in the data</p>
+        <h2 id="chart-h">Contractors and health care make up the largest groups.</h2>
+        <p>Records per category, counted from the data files. The unnamed group holds 17 files whose names carry no category.</p>
+      </div>
+      <div class="chart-card">
+        <div class="top"><h3>Listings per category</h3><span class="src">10,168 listings · counted 2026-11-24</span></div>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why it matters</p>
+        <h2 id="why-h">What a visitor gets from one directory.</h2>
+      </div>
+      <div class="values">
+        <div class="value feature">
+          <span class="big">10,168</span>
+          <h3>Every listing in one place.</h3>
+          <p>Businesses from 29 city and niche groups sit in one searchable directory, not scattered across search results.</p>
+        </div>
+        <div class="value">
+          <span class="big">4.59</span>
+          <h3>A rating on every listing.</h3>
+          <p>10,149 listings carry a rating, and their mean is 4.59. Ratings come from public Google Maps listings.</p>
+        </div>
+        <div class="value">
+          <span class="big copper">2.09M</span>
+          <h3>Review volume you can see.</h3>
+          <p>The listings together hold 2,091,584 reviews, so a visitor can judge how much a business has been reviewed.</p>
+        </div>
+        <div class="value">
+          <span class="big">12</span>
+          <h3>Named trade categories.</h3>
+          <p>Contractors, health care, beauty, food, automotive and more, each with its own data file per city.</p>
+        </div>
+        <div class="value">
+          <span class="big copper">17</span>
+          <h3>Files still waiting for a category.</h3>
+          <p>17 niche files hold 397 listings with no category in the filename. They are listed, but they are not sorted by trade.</p>
+        </div>
+        <div class="value">
+          <span class="big">Live</span>
+          <h3>Running now.</h3>
+          <p>The site answers at oregonsmbdirectory.com. The last change to the project was committed on 2026-11-21.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Stack and limits">
+    <div class="wrap">
+      <div class="split">
+        <div class="panel">
+          <p class="eyebrow">Under the hood</p>
+          <h3>Plain files, a static build, Cloudflare.</h3>
+          <p>The data stays in JSON in the repository. Astro turns it into pages, and Cloudflare serves them.</p>
+          <div class="chips"><span class="chip">Astro ^6.2.2</span><span class="chip">React ^18.3.1</span><span class="chip">Tailwind CSS ^3.4.17</span><span class="chip">Cloudflare Workers</span><span class="chip">Wrangler 4.105.0</span><span class="chip">JSON</span></div>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">What it does not do yet</p>
+          <h3>The plain limits.</h3>
+          <ul class="limits">
+            <li><span>Premium listing extras are not built yet: no dedicated article and no SEO or GEO audit per premium listing.</span></li>
+            <li><span>Price range is not filled in. The source data for it does not exist yet.</span></li>
+            <li><span>17 niche files, 397 listings, carry no category in their filenames.</span></li>
+            <li><span>Listing figures are a snapshot of the data files, not a live feed of Google.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closer" aria-labelledby="closer-h">
+    <div class="wrap">
+      <div class="closer-inner">
+        <h2 id="closer-h">Find a local business <em>on the live directory.</em></h2>
+        <a class="btn" href="https://oregonsmbdirectory.com/" target="_blank" rel="noopener">Open the directory →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Oregon SMB Directory · LEVERAGEAI LLC, Grants Pass, Oregon</span>
+    <span>Figures counted from the project's data files on 2026-11-24. Facts in landing/FACTS.md.</span>
+  </div>
+</footer>
+
+<script>
+// Records per category, counted from src/data/businesses/*.json on 2026-11-24 (facts.mjs chart output). 10,168 records.
+const CATS = [
+  ["construction-home-services", 2001],
+  ["health-medical", 1760],
+  ["beauty-personal-care", 1041],
+  ["food-dining", 963],
+  ["automotive", 928],
+  ["health-wellness", 635],
+  ["legal-services", 613],
+  ["real-estate", 504],
+  ["no category in filename", 397],
+  ["business-professional-services", 380],
+  ["travel-hospitality", 361],
+  ["sports-fitness", 323],
+  ["retail-shopping", 262],
+];
+const max = Math.max(...CATS.map(c => c[1]));
+const host = document.getElementById("bars");
+CATS.forEach(([name, n]) => {
+  const row = document.createElement("div");
+  row.className = "bar-row";
+  const lbl = document.createElement("div");
+  lbl.className = "lbl";
+  lbl.textContent = name;
+  const track = document.createElement("div");
+  track.className = "track";
+  const fill = document.createElement("div");
+  fill.className = "fill" + (name === "no category in filename" ? " misc" : "");
+  fill.style.width = (n / max * 100).toFixed(1) + "%";
+  track.appendChild(fill);
+  const v = document.createElement("div");
+  v.className = "v";
+  v.textContent = n.toLocaleString("en-US");
+  row.append(lbl, track, v);
+  host.appendChild(row);
+});
+</script>

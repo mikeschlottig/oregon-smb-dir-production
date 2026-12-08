@@ -1,0 +1,48 @@
+{
+  "batch": "2026-11-29-directory-submission-38",
+  "source": "Directory contact submission #38 (2026-11-29 13:41:18), prepared in CloseCraft",
+  "checkedAt": "2026-12-08T23:32:59.284Z",
+  "listings": [
+    {
+      "submissionId": 38,
+      "tier": "verified",
+      "mode": "add",
+      "shard": "eugene__construction-home-services",
+      "record": {
+        "slug": "oregon-glass-window-washing",
+        "title": "Oregon Glass Window Washing",
+        "address": "3837 W 11th Ave A, Eugene, OR 97402",
+        "phone": "(541) 900-0188",
+        "email": "oregonglassww@citationinbox.com",
+        "website": "https://www.oregonglasswindow.com/",
+        "websiteValidation": {
+          "url": "https://www.oregonglasswindow.com/",
+          "relationship": "official_website",
+          "resolutionStatus": "confirmed",
+          "lastCheckedAt": "2026-12-08T23:32:59.275Z",
+          "confirmationSources": [
+            "site_title_match",
+            "site_phone_match"
+          ],
+          "riskFlags": []
+        },
+        "verification": {
+          "status": "contact_details_checked",
+          "scope": [
+            "business_name",
+            "phone",
+            "address",
+            "website"
+          ],
+          "method": "Owner listing request via the directory contact form (submission 38, 2026-11-29 13:41:18); website resolved and names the business. Prepared in CloseCraft for operator review.",
+          "verifiedAt": "2026-12-08T23:32:59.284Z",
+          "ownerParticipated": true,
+          "evidenceIds": [
+            "d1:contact_submissions/38",
+            "web:oregonglasswindow.com@2026-12-08"
+          ]
+        }
+      }
+    }
+  ]
+}

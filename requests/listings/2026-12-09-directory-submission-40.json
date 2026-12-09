@@ -1,0 +1,45 @@
+{
+  "batch": "2026-12-09-directory-submission-40",
+  "source": "Directory contact submission #40 (2026-12-09 18:26:12), prepared in CloseCraft",
+  "checkedAt": "2026-12-09T20:53:39.234Z",
+  "listings": [
+    {
+      "submissionId": 40,
+      "tier": "basic",
+      "mode": "patch",
+      "shard": "corvallis__construction-home-services",
+      "record": {
+        "slug": "valley-roof-care",
+        "title": "Valley Roof Care",
+        "phone": "(541) 207-0530",
+        "website": "https://valleyroofcare.com/",
+        "websiteValidation": {
+          "url": "https://valleyroofcare.com/",
+          "relationship": "official_website",
+          "resolutionStatus": "confirmed",
+          "lastCheckedAt": "2026-12-09T20:53:39.107Z",
+          "confirmationSources": [
+            "site_title_match",
+            "site_phone_match"
+          ],
+          "riskFlags": []
+        },
+        "verification": {
+          "status": "contact_details_checked",
+          "scope": [
+            "business_name",
+            "phone",
+            "website"
+          ],
+          "method": "Owner listing request via the directory contact form (submission 40, 2026-12-09 18:26:12); website resolved and names the business. Prepared in CloseCraft for operator review.",
+          "verifiedAt": "2026-12-09T20:53:39.234Z",
+          "ownerParticipated": true,
+          "evidenceIds": [
+            "d1:contact_submissions/40",
+            "web:valleyroofcare.com@2026-12-09"
+          ]
+        }
+      }
+    }
+  ]
+}

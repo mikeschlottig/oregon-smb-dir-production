@@ -14,7 +14,7 @@ elif command -v fnm >/dev/null 2>&1; then
 else
   echo "neither nvm nor fnm found; install Node 22.22.2" >&2; exit 1
 fi
-echo "node $(node -v) · commit $(git rev-parse --short HEAD) · $(date -Is)"
+echo "node $(node -v) · commit $(git rev-parse --short HEAD) · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 pnpm exec wrangler whoami 2>&1 | grep -iE "logged in|email|account" | head -3
 pnpm exec wrangler deploy --message "${1:-$(git log -1 --format=%s)} ($(git rev-parse --short HEAD))"
-echo "DEPLOY_EXIT=0 $(date -Is)"
+echo "DEPLOY_EXIT=0 $(date -u +%Y-%m-%dT%H:%M:%SZ)"

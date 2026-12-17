@@ -15,6 +15,6 @@ elif command -v fnm >/dev/null 2>&1; then
 else
   echo "neither nvm nor fnm found; install Node 22.22.2" >&2; exit 1
 fi
-echo "node $(node -v) · pnpm run $script · $(date -Is)"
-pnpm run "$script" || { rc=$?; echo "BUILD_EXIT=$rc $(date -Is)"; exit $rc; }
-echo "BUILD_EXIT=0 $(date -Is)"
+echo "node $(node -v) · pnpm run $script · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+pnpm run "$script" || { rc=$?; echo "BUILD_EXIT=$rc $(date -u +%Y-%m-%dT%H:%M:%SZ)"; exit $rc; }
+echo "BUILD_EXIT=0 $(date -u +%Y-%m-%dT%H:%M:%SZ)"

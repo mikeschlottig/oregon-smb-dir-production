@@ -685,7 +685,7 @@ Reality:
   Second lesson: after changing the markdown pipeline, clear the content-layer cache (`astro sync --force`); an
   unchanged file keeps its old rendering and the fix looks like it failed.
 
-## H38 — claimed + enriched listings (P21) — OPEN
+## H38 — claimed + enriched listings (P21) — CLOSED
 Prediction:
 - Shards: medford__health-medical changes one record (#41, ~90 lines: 4 fields + websiteValidation + profile +
   verification); portland__real-estate gains one record (~65 lines). No other shard line moves.
@@ -694,3 +694,12 @@ Prediction:
 - The Summit page shows "Verified", the website link, stars 4.9 (564), the profile block; no "Claimed by owner"
   (claim not granted). JSON-LD has no rating (C18) and gains description/areaServed/knowsAbout/sameAs.
 - astro check 0 errors; build gates 0 failures.
+Reality:
+- ✔ Shard diff: medford__health-medical one record (92 lines), portland__real-estate one record (65 lines); no other shard.
+- ✔ Pages 10,540 (one new listing page). ✔ Summit: Verified, website link, 4.9 / 564, profile, no Claimed badge.
+  ✔ JSON-LD: description/areaServed/knowsAbout/sameAs, no rating.
+- ✘ astro check first failed: 6 implicit-any errors in my profile markup (the page's `business` prop is untyped, so
+  `profile` was too). Fixed by typing `profile: ListingProfile | undefined`; then 0 errors.
+- Not predicted: the documented build/deploy wrappers could not run on the Mac (nvm only; BSD date has no -I). Fixed.
+- Diff → why: I typechecked the new code in CloseCraft (strict) but never ran astro check on the directory before the
+  build. Lesson: run `astro check` right after a template edit, not at the end.

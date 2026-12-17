@@ -497,4 +497,11 @@ G. Proof: astro check 0/0; build gates C01–C18 0 failures + search checks pass
       "Gresham, OR"; Gresham is not a directory city). Neither is claimed yet: the claim rule needs a confirmed email on
       the business's own domain (CloseCraft ARD 008); both ship Verified (`contact_details_checked`)
 - [x] P21.4 build-bg.sh / deploy-bg.sh find Node through nvm or fnm (the Mac has fnm, no nvm)
-- [ ] P21.5 Build, check pages, deploy, live curl, CloseCraft `directory capture_live` + `notify_owner` for 41 and 42
+- [x] P21.5 Build BUILD_EXIT=0 (10,540 pages, gates 0 failures, search pass); check-listing-pages verified=2 website=1 on
+      both; deployed oregonsmbdirectory-site 5ada233e-03eb-43e6-8cec-e35748bb59a9 (030ed2c); live 200 with Verified +
+      profile (+ 564 reviews on #41); PRs #7/#8 merged by push; CloseCraft capture_live screenshots in R2
+      `…/<slug>/live/20261217T0105…Z-listing.png`; notify_owner sent to both requesters 2026-12-17T01:08Z
+- [ ] P21.6 Claims: #41 John (jrichardson@summitderm.com) is on the business domain — a reply from him satisfies the rule
+      → `directory claim --id 41`. #42: owner (Drew) must confirm from the business domain or Mike overrides.
+- [ ] P21.7 Listings without rebuilds + Astro 7: `docs/LISTINGS-WITHOUT-REBUILDS-AND-ASTRO-7_V-0.01.md` (Phase A needs no
+      decision; Phase B — D1 as listing source of truth — is Mike's call)

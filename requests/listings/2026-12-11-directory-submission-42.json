@@ -1,24 +1,25 @@
 {
   "batch": "2026-12-11-directory-submission-42",
   "source": "Directory contact submission #42 (2026-12-11 20:15:59), prepared in CloseCraft",
-  "checkedAt": "2026-12-17T00:46:06.691Z",
+  "checkedAt": "2026-12-17T00:50:55.244Z",
   "listings": [
     {
       "submissionId": 42,
-      "tier": "basic",
+      "tier": "verified",
       "mode": "add",
       "shard": "portland__real-estate",
       "record": {
         "slug": "drew-walters-realtor-harcourts-elite",
         "title": "Drew Walters Realtor | Harcourts Elite",
+        "address": "Gresham, OR",
         "phone": "(971) 275-5896",
-        "email": "drew.listings@beinsight.co",
+        "category": "Real estate agent",
         "website": "https://harcourtsna.com/elite/drew-walters",
         "websiteValidation": {
           "url": "https://harcourtsna.com/elite/drew-walters",
           "relationship": "official_website",
           "resolutionStatus": "confirmed",
-          "lastCheckedAt": "2026-12-17T00:45:21.723Z",
+          "lastCheckedAt": "2026-12-17T00:46:27.184Z",
           "confirmationSources": [
             "rendered_site_names_business",
             "rendered_site_shows_phone"
@@ -26,10 +27,8 @@
           "riskFlags": []
         },
         "profile": {
-          "summary": "Drew Walters is a licensed REALTOR® in Oregon and Washington with Harcourts Elite in Portland. The business serves buyers and sellers throughout the Portland metro area and Southwest Washington, and its listed service is",
-          "services": [
-            "Selling homes"
-          ],
+          "summary": "Drew Walters is a Licensed REALTOR® with Harcourts Elite, serving buyers and sellers throughout the Portland metro and Southwest Washington from Gresham, OR. He is licensed in Oregon and Washington and helps clients buy and sell homes in both areas.",
+          "services": [],
           "serviceAreas": [
             "Portland metro",
             "Southwest Washington"
@@ -49,31 +48,28 @@
             }
           ],
           "sources": [
-            "https://harcourtsna.com/elite/drew-walters",
-            "https://harcourtsna.com/about",
-            "https://harcourtsna.com/Home/TermsOfService",
-            "https://harcourtsna.com/properties",
-            "https://harcourtsna.com/sell"
+            "https://harcourtsna.com/elite/drew-walters"
           ],
           "evidenceIds": [
-            "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/drew-walters-realtor-harcourts-elite/20261217T004521Z/manifest.json"
+            "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/drew-walters-realtor-harcourts-elite/20261217T004627Z/manifest.json"
           ],
-          "enrichedAt": "2026-12-17T00:45:21.723Z"
+          "enrichedAt": "2026-12-17T00:46:27.184Z"
         },
         "verification": {
           "status": "contact_details_checked",
           "scope": [
             "business_name",
             "phone",
+            "address",
             "website"
           ],
           "method": "The business asked to be listed through our contact form. We loaded harcourtsna.com in a browser on December 16, 2026 and confirmed it names the business and shows its phone number.",
-          "verifiedAt": "2026-12-16T16:46:06-08:00",
+          "verifiedAt": "2026-12-16T16:50:55-08:00",
           "ownerParticipated": true,
           "evidenceIds": [
             "d1:contact_submissions/42",
-            "web:harcourtsna.com@2026-12-17",
-            "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/drew-walters-realtor-harcourts-elite/20261217T004521Z/manifest.json"
+            "web:harcourtsna.com@2026-12-16",
+            "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/drew-walters-realtor-harcourts-elite/20261217T004627Z/manifest.json"
           ]
         }
       }

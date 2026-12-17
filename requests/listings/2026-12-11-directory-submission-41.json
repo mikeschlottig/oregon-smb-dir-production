@@ -1,19 +1,22 @@
 {
   "batch": "2026-12-11-directory-submission-41",
   "source": "Directory contact submission #41 (2026-12-11 19:11:47), prepared in CloseCraft",
-  "checkedAt": "2026-12-17T00:52:14.931Z",
+  "checkedAt": "2026-12-17T00:51:32.715Z",
   "listings": [
     {
       "submissionId": 41,
-      "tier": "basic",
+      "tier": "verified",
       "mode": "patch",
       "shard": "medford__health-medical",
       "record": {
         "slug": "summit-dermatology-and-aesthetics-mariana-cooper-pac-abby-coats-pac",
         "title": "Summit Dermatology and Aesthetics",
-        "website": "http://www.summitderm.com/",
+        "address": "1910 East Barnett Road, Suites 101 & 102, Medford, OR 97504",
+        "phone": "(541) 200-2022",
+        "category": "Dermatologist",
+        "website": "https://www.summitderm.com/",
         "websiteValidation": {
-          "url": "http://www.summitderm.com/",
+          "url": "https://www.summitderm.com/",
           "relationship": "official_website",
           "resolutionStatus": "confirmed",
           "lastCheckedAt": "2026-12-17T00:46:44.092Z",
@@ -24,7 +27,7 @@
           "riskFlags": []
         },
         "profile": {
-          "summary": "Summit Dermatology and Aesthetics provides medical dermatology and medical aesthetics services, including skin cancer checks and treatment, acne care, eczema and psoriasis treatment, wrinkle relaxers, dermal fillers, and laser procedures. The practice is located at 1910 E Barnett Rd Aesthetics Suite 101 Dermatology Suite 102, Medford, OR 97504, and serves Medford and Southern Oregon.",
+          "summary": "Summit Dermatology and Aesthetics provides medical dermatology and medical aesthetics services at 1910 East Barnett Road, Suites 101 & 102, Medford, OR 97504. Services include skin cancer checks and treatment, acne treatment, eczema and psoriasis care, chemical peels, laser treatments, and dermal filler. The practice serves Medford and the surrounding Southern Oregon area.",
           "services": [
             "Wrinkle Relaxers",
             "Dermal & Lip Filler",
@@ -79,17 +82,21 @@
           "status": "contact_details_checked",
           "scope": [
             "business_name",
+            "phone",
+            "address",
             "website"
           ],
           "method": "The business asked to be listed through our contact form. We loaded summitderm.com in a browser on December 16, 2026 and confirmed it names the business and shows its phone number.",
-          "verifiedAt": "2026-12-16T16:52:14-08:00",
+          "verifiedAt": "2026-12-16T16:51:32-08:00",
           "ownerParticipated": true,
           "evidenceIds": [
             "d1:contact_submissions/41",
             "web:summitderm.com@2026-12-16",
             "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/summit-dermatology-and-aesthetics-mariana-cooper-pac-abby-coats-pac/20261217T004644Z/manifest.json"
           ]
-        }
+        },
+        "rating": 4.9,
+        "reviews": 564
       }
     }
   ]

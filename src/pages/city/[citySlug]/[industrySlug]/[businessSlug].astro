@@ -8,6 +8,7 @@ import {
   getBusinesses,
   getBusinessPathSlug,
   parseLatLng,
+  type ListingProfile,
 } from "@/data/businesses";
 
 import { hasDedicatedPage } from "@/data/dedicatedPages";
@@ -139,7 +140,7 @@ const verifiedStatuses = new Set([
 const isVerified = business.verification != null && verifiedStatuses.has(business.verification.status);
 // Claimed: the owner asked for the listing and proved they speak for the business (editing guide, update log 2026-12-16).
 const isClaimed = business.verification != null && (business.verification.status === "owner_claimed" || business.verification.status === "owner_identity_verified");
-const profile = business.profile;
+const profile: ListingProfile | undefined = business.profile;
 const checkedOn = business.verification
   ? new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }).format(new Date(business.verification.verifiedAt))
   : null;

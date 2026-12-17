@@ -137,8 +137,14 @@ const verifiedStatuses = new Set([
   "license_verified",
 ]);
 const isVerified = business.verification != null && verifiedStatuses.has(business.verification.status);
+// Claimed: the owner asked for the listing and proved they speak for the business (editing guide, update log 2026-12-16).
+const isClaimed = business.verification != null && (business.verification.status === "owner_claimed" || business.verification.status === "owner_identity_verified");
+const profile = business.profile;
+const checkedOn = business.verification
+  ? new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }).format(new Date(business.verification.verifiedAt))
+  : null;
 // Plain badges only (P20): what a visitor can use. How the pipeline labels a record stays on the method page.
-const badge = [isVerified ? "Verified listing" : null, isTopRated ? "Highly rated" : null]
+const badge = [isVerified ? "Verified listing" : null, isClaimed ? "Claimed by owner" : null, isTopRated ? "Highly rated" : null]
   .filter(Boolean)
   .join(" · ") || undefined;
 
@@ -246,7 +252,17 @@ const schemas: object[] = [
         areaServed: premium.serviceAreas.map((name) => ({ "@type": "Place", name })),
         knowsAbout: premium.services,
       }
-    : baseBusinessSchema,
+    : profile
+      ? {
+          ...baseBusinessSchema,
+          description: profile.summary,
+          ...(profile.serviceAreas?.length ? { areaServed: profile.serviceAreas.map((name) => ({ "@type": "Place", name })) } : {}),
+          ...(profile.services?.length ? { knowsAbout: profile.services } : {}),
+          ...(profile.social?.length || (business.websiteStatus === "confirmed" && business.website)
+            ? { sameAs: [...(business.websiteStatus === "confirmed" && business.website ? [business.website] : []), ...(profile.social ?? []).map((x) => x.url)] }
+            : {}),
+        }
+      : baseBusinessSchema,
   breadcrumbListSchema(crumbs, siteUrl),
   ...(premium
     ? [
@@ -365,9 +381,52 @@ const relatedLinks = getBusinessRelatedLinks({
 
       <div>
         <h2 class="font-serif text-2xl font-bold mb-3">About {business.title}</h2>
+        {profile && <p class="leading-relaxed mb-3">{profile.summary}</p>}
         <p class="text-muted-foreground leading-relaxed">{aboutText}</p>
-        <span data-pagefind-index-attrs="data-search-terms" data-search-terms={serviceSynonyms.join(" ")}></span>
+        <span data-pagefind-index-attrs="data-search-terms" data-search-terms={[...serviceSynonyms, ...(profile?.services ?? [])].join(" ")}></span>
       </div>
+
+      {profile && (profile.services?.length || profile.serviceAreas?.length || profile.hours?.length || profile.people?.length) ? (
+        <div data-listing-profile class="grid gap-6 sm:grid-cols-2">
+          {profile.services?.length ? (
+            <div class="sm:col-span-2">
+              <h2 class="font-serif text-2xl font-bold mb-3">What {business.title} offers</h2>
+              <ul class="flex flex-wrap gap-2">
+                {profile.services.map((x) => (
+                  <li class="inline-flex items-center px-3 py-1 rounded-full text-sm border border-border bg-card">{x}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {profile.serviceAreas?.length ? (
+            <div>
+              <h3 class="font-serif text-lg font-semibold mb-2">Areas served</h3>
+              <p class="text-muted-foreground">{listWords(profile.serviceAreas)}</p>
+            </div>
+          ) : null}
+          {profile.hours?.length ? (
+            <div>
+              <h3 class="font-serif text-lg font-semibold mb-2">Hours</h3>
+              <ul class="text-muted-foreground space-y-1">{profile.hours.map((h) => <li>{h}</li>)}</ul>
+            </div>
+          ) : null}
+          {profile.people?.length ? (
+            <div>
+              <h3 class="font-serif text-lg font-semibold mb-2">People</h3>
+              <ul class="text-muted-foreground space-y-1">{profile.people.map((h) => <li>{h}</li>)}</ul>
+            </div>
+          ) : null}
+          {profile.social?.length ? (
+            <div>
+              <h3 class="font-serif text-lg font-semibold mb-2">Elsewhere online</h3>
+              <ul class="space-y-1">{profile.social.map((x) => <li><a href={x.url} target="_blank" rel="noreferrer" class="text-accent hover:underline">{x.network}</a></li>)}</ul>
+            </div>
+          ) : null}
+          <p class="sm:col-span-2 text-xs text-muted-foreground">
+            From {business.title}'s own website, read on {new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }).format(new Date(profile.enrichedAt))}. Hours and services can change; check with the business.
+          </p>
+        </div>
+      ) : null}
 
       {matchingServices.length > 0 && (
         <div>
@@ -462,9 +521,18 @@ const relatedLinks = getBusinessRelatedLinks({
         </div>
       </div>
 
+      {isVerified && business.verification && (
+        <div class="bg-card border border-border rounded-xl p-5 text-sm">
+          <h3 class="font-serif text-base font-semibold mb-2">{isClaimed ? "Verified and claimed" : "Verified"}</h3>
+          <p class="text-muted-foreground leading-relaxed">{business.verification.method} Checked {checkedOn}.</p>
+        </div>
+      )}
+
       <p class="text-sm text-muted-foreground px-1">
         Something wrong? <a href={publisher.correctionUrl} class="text-accent hover:underline">Suggest a correction</a>
-        · Own this business? <a href={publisher.claimUrl} class="text-accent hover:underline">Claim it</a>
+        {isClaimed
+          ? <Fragment> · Claimed by the business owner</Fragment>
+          : <Fragment> · Own this business? <a href={publisher.claimUrl} class="text-accent hover:underline">Claim it</a></Fragment>}
       </p>
 
       {related.length > 0 && (

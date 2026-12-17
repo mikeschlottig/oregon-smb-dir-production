@@ -181,6 +181,23 @@ export type WebsiteValidation = {
   riskFlags: string[];
 };
 
+/**
+ * What the business's own website says, read in a browser when the listing was requested or claimed (editing guide,
+ * update log 2026-12-16). Published only with sources and evidenceIds (publication-gates.ts); every item traces to the
+ * site, the owner's request, or both. Written by CloseCraft `directory open_pr`, reviewed in the PR.
+ */
+export type ListingProfile = {
+  summary: string;
+  services?: string[];
+  serviceAreas?: string[];
+  hours?: string[];
+  people?: string[];
+  social?: { network: string; url: string }[];
+  sources: string[];
+  evidenceIds: string[];
+  enrichedAt: string;
+};
+
 export type WebsiteStatus =
   | "not_provided"
   | "unconfirmed"
@@ -204,6 +221,7 @@ export type Business = {
   verification?: VerificationStatus;
   websiteValidation?: WebsiteValidation;
   websiteStatus?: WebsiteStatus;
+  profile?: ListingProfile;
 };
 
 const map: Record<string, Business[]> = {

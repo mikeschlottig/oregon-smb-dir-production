@@ -48,6 +48,14 @@ const ratingText = (b: Business): string =>
 export const listingLine = (city: City, industry: Industry, b: Business): string =>
   `- [${b.title}](${SITE_URL}${listingPath(city, industry, b)})${b.category ? ` — ${b.category}` : ""}${typeof b.rating === "number" ? ` · ${b.rating.toFixed(1)} ★${typeof b.reviews === "number" ? ` (${b.reviews.toLocaleString("en-US")})` : ""}` : ""}${b.phone ? ` · ${formatPhone(b.phone)}` : ""}`;
 
+/** The profile section of a listing's Markdown twin: the same facts the HTML page shows, nothing more. */
+function profileMarkdown(b: Business): string {
+  const p = b.profile;
+  if (!p) return "";
+  const list = (h: string, xs?: string[]) => (xs?.length ? `\n### ${h}\n${xs.map((x) => `- ${x}`).join("\n")}\n` : "");
+  return `\n## About\n${p.summary}\n${list("Services", p.services)}${list("Areas served", p.serviceAreas)}${list("Hours", p.hours)}${list("People", p.people)}\nSource: ${p.sources.join(", ")} (read ${ratingDate(p.enrichedAt)})\n`;
+}
+
 export function listingMarkdown(b: Business, city: City, industry: Industry, peers: number): string {
   const path = listingPath(city, industry, b);
   const kind = (b.category ?? industry.name).toLowerCase();
@@ -66,7 +74,7 @@ ${sourceLines(path)}
 - Phone: ${b.phone ? formatPhone(b.phone) : "none listed"}
 - Website: ${showsWebsite(b) ? b.website : "none listed"}
 - Google rating: ${ratingText(b)}
-${maps ? `- Google Maps: ${maps}\n` : ""}${b.verification && ["directory_reviewed", "contact_details_checked", "owner_claimed", "owner_identity_verified", "license_verified"].includes(b.verification.status) ? `- Verified: contact details checked on ${ratingDate(b.verification.verifiedAt)}\n` : ""}
+${maps ? `- Google Maps: ${maps}\n` : ""}${b.verification && ["directory_reviewed", "contact_details_checked", "owner_claimed", "owner_identity_verified", "license_verified"].includes(b.verification.status) ? `- Verified: contact details checked on ${ratingDate(b.verification.verifiedAt)}\n` : ""}${b.verification && ["owner_claimed", "owner_identity_verified"].includes(b.verification.status) ? "- Claimed: by the business owner\n" : ""}${profileMarkdown(b)}
 ## More in ${city.name}
 - All ${peers} ${industry.name} businesses in ${city.name}: ${SITE_URL}/city/${city.slug}/${industry.slug}/
 - Everything in ${city.name}: ${SITE_URL}/city/${city.slug}/

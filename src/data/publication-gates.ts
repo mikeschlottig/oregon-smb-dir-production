@@ -119,6 +119,14 @@ const getWebsiteStatus = (business: Business): WebsiteStatus => {
   return "unconfirmed";
 };
 
+/** A profile shows only with a summary, at least one source URL and one evidence ID; social links only to known networks. */
+const publishableProfile = (business: Business): Business["profile"] => {
+  const p = business.profile;
+  if (!p?.summary?.trim() || !p.sources?.length || !p.evidenceIds?.length) return undefined;
+  const social = (p.social ?? []).filter((s) => /^https:\/\/([a-z0-9-]+\.)*(facebook|instagram|linkedin|youtube|tiktok|x|twitter|pinterest)\.com\//i.test(s.url));
+  return { ...p, social };
+};
+
 const sanitizeBusiness = (business: Business): Business => {
   const ratingObservation = buildRatingObservation(business);
   const websiteStatus = getWebsiteStatus(business);
@@ -135,6 +143,7 @@ const sanitizeBusiness = (business: Business): Business => {
       : undefined,
     website: websiteStatus === "confirmed" ? business.website : null,
     websiteStatus,
+    profile: publishableProfile(business),
   };
 };
 

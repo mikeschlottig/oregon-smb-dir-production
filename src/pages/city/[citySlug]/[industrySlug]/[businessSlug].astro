@@ -205,9 +205,13 @@ const peerContext = [
   .join(" ");
 
 // The About paragraph says what a visitor needs: what it is, where, how it rates, how to reach it.
-const street = business.address ? business.address.split(",")[0].trim() : null;
+// An address of only "Place, OR [zip]" names a town, not a street: never write "at Gresham in Portland" (2026-12-17).
+const addressParts: string[] = String(business.address ?? "").split(",").map((p: string) => p.trim()).filter(Boolean);
+const localityOnly = addressParts.length === 2 && /^(OR|Oregon)\b/i.test(addressParts[1]);
+const street = !localityOnly && addressParts[0] ? addressParts[0] : null;
+const locality = localityOnly && addressParts[0].toLowerCase() !== city.name.toLowerCase() ? addressParts[0] : null;
 const aboutText = [
-  `${business.title} is ${article(kindWord)} ${kindWord} ${street ? `at ${street} in` : "serving"} ${city.name}, Oregon.`,
+  `${business.title} is ${article(kindWord)} ${kindWord} ${street ? `at ${street} in` : locality ? `based in ${locality}, serving` : "serving"} ${city.name}, Oregon.`,
   `${city.name} is in ${city.county} County, in the ${city.region.replace(/ · /g, " and ")} region.`,
   hasRating
     ? `It has a ${business.rating!.toFixed(1)}-star Google rating${typeof business.reviews === "number" ? ` from ${business.reviews.toLocaleString("en-US")} review${business.reviews === 1 ? "" : "s"}` : ""}.`

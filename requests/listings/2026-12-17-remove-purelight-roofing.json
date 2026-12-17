@@ -1,0 +1,10 @@
+{
+  "batch": "2026-12-17-remove-purelight-roofing",
+  "source": "Mike Schlottig, directory operator, 2026-12-17: \"Purelight went bankrupt - they should be removed from the directory\"",
+  "listings": [
+    { "mode": "remove", "shard": "bend__construction-home-services", "record": { "slug": "purelight-roofing-of-bend" },
+      "reason": "Business closed (Purelight Roofing bankruptcy), reported by the directory operator 2026-12-17; its Medford location page no longer loads." },
+    { "mode": "remove", "shard": "klamath-falls__construction-home-services", "record": { "slug": "purelight-roofing-of-medford" },
+      "reason": "Business closed (Purelight Roofing bankruptcy), reported by the directory operator 2026-12-17; its location page no longer loads." }
+  ]
+}

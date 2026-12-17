@@ -70,6 +70,11 @@ export default defineConfig({
     // a 307 to the slashed one, turning one redirect into a two-hop chain.
     "/research/oregon-law-firm-ai-search-report-1":
       "/research/oregon-law-firm-ai-search-report/",
+    // 2026-12-17: Purelight Roofing closed (bankruptcy); listings removed, old URLs go to their industry page.
+    "/city/bend/construction-home-services/purelight-roofing-of-bend":
+      "/city/bend/construction-home-services/",
+    "/city/klamath-falls/construction-home-services/purelight-roofing-of-medford":
+      "/city/klamath-falls/construction-home-services/",
   },
   integrations: [
     react(),

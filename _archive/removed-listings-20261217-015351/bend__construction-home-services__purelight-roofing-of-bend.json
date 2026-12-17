@@ -1,0 +1,19 @@
+{
+  "removedAt": "2026-12-17T01:53:51.929Z",
+  "batch": "2026-12-17-remove-purelight-roofing",
+  "shard": "bend__construction-home-services",
+  "submissionId": null,
+  "reason": "Business closed (Purelight Roofing bankruptcy), reported by the directory operator 2026-12-17; its Medford location page no longer loads.",
+  "record": {
+    "slug": "purelight-roofing-of-bend",
+    "title": "Purelight Roofing of Bend",
+    "address": "2447 NE 4th St Ste 110, Bend, OR 97701",
+    "phone": "(541) 6223270",
+    "rating": 5,
+    "reviews": 1,
+    "category": "Roofing contractor",
+    "website": "https://roofing.purelight.com/locations/bend-oregon",
+    "googleUrl": "https://www.google.com/maps/place/Purelight+Roofing+of+Bend/@44.0881018,-122.5288702,9z/data=!4m10!1m2!2m1!1sRoofing+Contractor+Bend+Oregon!3m6!1s0x54b8c9b117051505:0xeaa446be2f60562c!8m2!3d44.0742195!4d-121.3013688!15sCh5Sb29maW5nIENvbnRyYWN0b3IgQmVuZCBPcmVnb25aICIecm9vZmluZyBjb250cmFjdG9yIGJlbmQgb3JlZ29ukgEScm9vZmluZ19jb250cmFjdG9ymgEjQ2haRFNVaE5NRzluUzBWSlEwRm5TVU5tTjFwUU9GQlJFQUXgAQD6AQQILhBF!16s%2Fg%2F11kq61hq60?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D",
+    "claimed": true
+  }
+}

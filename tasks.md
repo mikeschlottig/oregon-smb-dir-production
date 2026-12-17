@@ -484,3 +484,17 @@ G. Proof: astro check 0/0; build gates C01–C18 0 failures + search checks pass
    not fetched. My first --directory run also showed 40 false slug misses: my qc-site normalizer dropped curly
    apostrophes ("Willie’s" → "willies"); fixed (home repo 62edb58) and re-run.
    verify-site C10 now knows the four machine endpoints (its allowlist of non-HTML link targets).
+
+## P21 — Claimed + enriched listings from the CloseCraft pipeline (2026-12-16, Mike: "the listing must be explicitly labeled as 'verified' and 'claimed' … The information from the scraped website should be used to enrich the listing")
+- [x] P21.1 `Business.profile` (ListingProfile: summary, services, serviceAreas, hours, people, social, sources,
+      evidenceIds, enrichedAt); gate `publishableProfile()` needs summary + sources + evidenceIds, https social on known
+      networks only; add-listings validates it and requires `ownerParticipated` for `owner_claimed`
+- [x] P21.2 Listing page: profile block (`data-listing-profile`), "Claimed by owner" badge, provenance card with the
+      verification method and check date; JSON-LD (non-premium) gains description/areaServed/knowsAbout/sameAs;
+      markdown twin carries the profile
+- [x] P21.3 Batches: submission #41 Summit Dermatology (patch: name, address, phone format, https website + validation,
+      rating 4.9|564 from maps-intel 2026-10-26 + supplement) and #42 Drew Walters (add, portland__real-estate,
+      "Gresham, OR"; Gresham is not a directory city). Neither is claimed yet: the claim rule needs a confirmed email on
+      the business's own domain (CloseCraft ARD 008); both ship Verified (`contact_details_checked`)
+- [x] P21.4 build-bg.sh / deploy-bg.sh find Node through nvm or fnm (the Mac has fnm, no nvm)
+- [ ] P21.5 Build, check pages, deploy, live curl, CloseCraft `directory capture_live` + `notify_owner` for 41 and 42

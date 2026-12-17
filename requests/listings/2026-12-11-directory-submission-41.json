@@ -1,0 +1,103 @@
+{
+  "batch": "2026-12-11-directory-submission-41",
+  "source": "Directory contact submission #41 (2026-12-11 19:11:47), prepared in CloseCraft",
+  "checkedAt": "2026-12-17T00:51:32.715Z",
+  "listings": [
+    {
+      "submissionId": 41,
+      "tier": "verified",
+      "mode": "patch",
+      "shard": "medford__health-medical",
+      "record": {
+        "slug": "summit-dermatology-and-aesthetics-mariana-cooper-pac-abby-coats-pac",
+        "title": "Summit Dermatology and Aesthetics",
+        "address": "1910 East Barnett Road, Suites 101 & 102, Medford, OR 97504",
+        "phone": "(541) 200-2022",
+        "category": "Dermatologist",
+        "website": "https://www.summitderm.com/",
+        "websiteValidation": {
+          "url": "https://www.summitderm.com/",
+          "relationship": "official_website",
+          "resolutionStatus": "confirmed",
+          "lastCheckedAt": "2026-12-17T00:46:44.092Z",
+          "confirmationSources": [
+            "rendered_site_names_business",
+            "rendered_site_shows_phone"
+          ],
+          "riskFlags": []
+        },
+        "profile": {
+          "summary": "Summit Dermatology and Aesthetics provides medical dermatology and medical aesthetics services at 1910 East Barnett Road, Suites 101 & 102, Medford, OR 97504. Services include skin cancer checks and treatment, acne treatment, eczema and psoriasis care, chemical peels, laser treatments, and dermal filler. The practice serves Medford and the surrounding Southern Oregon area.",
+          "services": [
+            "Wrinkle Relaxers",
+            "Dermal & Lip Filler",
+            "Sculptra",
+            "CO2 Laser Resurfacing",
+            "CoolPeel",
+            "NouvaDerm",
+            "BBL / IPL",
+            "RF Microneedling",
+            "Chemical Peels",
+            "Red Light Therapy",
+            "Tattoo Removal",
+            "Skin Cancer Checks"
+          ],
+          "serviceAreas": [
+            "Medford, Oregon",
+            "Southern Oregon"
+          ],
+          "hours": [
+            "Dermatology: Mon-Thu 7:30am - 4:30pm",
+            "Dermatology: Fri 3:00pm - 7:00pm",
+            "Aesthetics: Tue-Fri 8:00am - 5:00pm"
+          ],
+          "people": [
+            "Mariana D. Cooper, PA-C (Dermatology Provider)",
+            "Abby Coats, PA-C (Medical Aesthetics Physician Associate)",
+            "Josh Bezecny, DO, PA-C (Dermatology Resident, final year)"
+          ],
+          "social": [
+            {
+              "network": "Instagram",
+              "url": "https://instagram.com/summitderm_aesthetics"
+            },
+            {
+              "network": "Facebook",
+              "url": "https://www.facebook.com/p/Summit-Dermatology-and-Aesthetics-61555935940695/"
+            }
+          ],
+          "sources": [
+            "https://www.summitderm.com/",
+            "https://www.summitderm.com/acne-treatment",
+            "https://www.summitderm.com/skin-cancer-treatment",
+            "https://www.summitderm.com/team",
+            "https://www.summitderm.com/contact"
+          ],
+          "evidenceIds": [
+            "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/summit-dermatology-and-aesthetics-mariana-cooper-pac-abby-coats-pac/20261217T004644Z/manifest.json"
+          ],
+          "enrichedAt": "2026-12-17T00:46:44.092Z"
+        },
+        "verification": {
+          "status": "contact_details_checked",
+          "scope": [
+            "business_name",
+            "phone",
+            "address",
+            "website"
+          ],
+          "method": "The business asked to be listed through our contact form. We loaded summitderm.com in a browser on December 16, 2026 and confirmed it names the business and shows its phone number.",
+          "verifiedAt": "2026-12-16T16:51:32-08:00",
+          "ownerParticipated": true,
+          "evidenceIds": [
+            "d1:contact_submissions/41",
+            "web:summitderm.com@2026-12-16",
+            "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/summit-dermatology-and-aesthetics-mariana-cooper-pac-abby-coats-pac/20261217T004644Z/manifest.json"
+          ]
+        },
+        "rating": 4.9,
+        "reviews": 564
+      }
+    }
+  ]
+}

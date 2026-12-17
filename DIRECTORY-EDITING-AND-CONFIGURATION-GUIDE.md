@@ -170,7 +170,7 @@ src/data/businesses/<city>__<industry>.json  ──►  src/data/businesses.ts  
 The type is `Business` in `src/data/businesses.ts`.
 
 - **Fields:** `slug`, `title`, `address`, `phone`, `email`, `rating`, `reviews`,
-  `category`, `website`, `googleUrl`, `verification`, `websiteValidation`.
+  `category`, `website`, `googleUrl`, `verification`, `websiteValidation`, `profile` (§2.10).
 - **Legacy flags:** `claimed: true` and `verified: true` still appear on old records.
   **They do nothing.** The gate deletes them before publishing (`sanitizeBusiness` in
   `src/data/publication-gates.ts`).
@@ -350,6 +350,47 @@ In `[businessSlug].astro`, `BusinessCard.tsx` and the dedicated pages:
 - Never link to a bare coordinate pin (the P10.4 regression, fixed 2026-09-24).
 
 ---
+
+### 2.10 Claimed listings and the enriched profile
+
+**Claimed.** The page shows "Claimed by owner" (badge, and in place of the "Claim it" link)
+when `verification.status` is `owner_claimed` or `owner_identity_verified`. `add-listings.mjs`
+refuses `owner_claimed` without `ownerParticipated: true`. Grant it only when the person who
+asked has proved they speak for the business: a confirmed email on the business's own
+domain (or a subdomain of it), or mail received from that domain. A Gmail address, or an
+agency writing on the owner's behalf, is not enough on its own. Until then the listing ships
+Verified as `contact_details_checked`. CloseCraft applies this rule (`directory open_pr` /
+`directory claim`; CloseCraft `docs/ARD/008`).
+
+**Profile.** `profile` adds a summary, services, areas served, hours, people and social links,
+all taken from the business's own website:
+
+```json
+"profile": {
+  "summary": "2–3 plain sentences, 220–420 characters, no prices, phone numbers, URLs or sales figures.",
+  "services": ["Skin Cancer Checks"], "serviceAreas": ["Medford, Oregon"],
+  "hours": ["Mon-Thu 7:30am - 4:30pm"], "people": ["Name, credential (role)"],
+  "social": [{ "network": "Instagram", "url": "https://instagram.com/…" }],
+  "sources": ["https://www.example.com/", "https://www.example.com/services"],
+  "evidenceIds": ["r2:leverage360-evidence/directory-verification/oregonsmbdirectory/<slug>/<stamp>/manifest.json"],
+  "enrichedAt": "2026-12-16T16:51:32-08:00"
+}
+```
+
+- **Nothing in a profile may be invented.** Every phone, email and time must appear
+  word for word on the source pages; every word of a service or area must appear there.
+  Holiday and one-off dated hours are left out.
+- **Evidence:** the rendered pages, screenshot, markdown, links, sitemap and extraction are
+  kept in R2 `leverage360-evidence` under
+  `directory-verification/oregonsmbdirectory/<slug>/<UTC stamp>/` (no lifecycle rule, kept
+  for good). After deploy, a screenshot of our live page goes under `<slug>/live/`.
+- **Gate:** `publishableProfile()` in `publication-gates.ts` drops a profile with no summary,
+  sources or evidenceIds, and drops social links that are not https on a known network.
+- **Shown:** the summary above the About text, a services/areas/hours/people block, the
+  provenance card with `verification.method` and the check date, the markdown twin, and in
+  non-premium JSON-LD as `description`, `areaServed`, `knowsAbout` and `sameAs`.
+- **Email:** a listing's `email` is published only when the request labels it as the public
+  email. The sender's own contact address is never copied onto the listing.
 
 ## 3. Add a city
 
@@ -557,3 +598,12 @@ curl -s https://oregonsmbdirectory.com/city/<city>/<industry>/<slug>/ | grep -c 
   and shows a maps-intel supplement instead of an operator report.
 - Rewritten in place, not appended, because Mike asked for the rule to be gone; the previous text is in git
   (`15a6c1b`).
+
+### 2026-12-16 — Claimed listings, enriched profiles, the CloseCraft pipeline
+- **Added §2.10:** the `profile` field, the Claimed badge and the claim rule (confirmed email on the business's own
+  domain), the grounding rules, and the R2 evidence prefix
+  `leverage360-evidence/directory-verification/oregonsmbdirectory/<slug>/<stamp>/`.
+- **Listing requests** from the contact form are prepared in CloseCraft (`directory verify_site` → `open_pr` →
+  merge → `capture_live` → `notify_owner`); the PR batch follows §2.1 and this guide.
+- **Email rule:** a request's sender address is never published; only an email the request labels as public.
+- **Build:** `scripts/build-bg.sh` and `deploy-bg.sh` now find Node 22.22.2 through nvm or fnm.

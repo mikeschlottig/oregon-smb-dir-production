@@ -55,6 +55,14 @@
       "observations": {
         "0xae1c68c326171f0d:0x3f9f592c9dafe223": "4.8|34"
       }
+    },
+    {
+      "source": "maps-intel",
+      "observedAt": "2026-10-26T20:17:51.000Z",
+      "reportedBy": "maps-intel extraction (D1 maps-intel), matched by feature ID + CID; listing request of 2026-12-11 (requests/listings/2026-12-11-directory-submission-41.json)",
+      "observations": {
+        "0x54cf7bfe73d6bd15:0xd60da6984df9d243": "4.9|564"
+      }
     }
   ],
   "observations": {

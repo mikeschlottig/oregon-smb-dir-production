@@ -21,6 +21,7 @@
  *   - slugs are kebab-case and unique within the shard
  *   - a website needs a matching, confirmed websiteValidation with sources and no risk flags
  *   - a verification event needs at least one evidence ID
+ *   - a profile needs a summary, sources and evidence IDs (2026-12-16)
  */
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -81,6 +82,19 @@ const validate = (where, r) => {
   }
   if (r?.verification && !r.verification.evidenceIds?.length) {
     errors.push(`${where}: verification needs evidenceIds or it is stripped`);
+  }
+  // 2026-12-16: profile (enrichment from the business's own site). Same rule as the gate, so it lands or fails loudly.
+  if (r?.profile) {
+    const p = r.profile;
+    if (!p.summary?.trim()) errors.push(`${where}: profile needs a summary`);
+    else if (p.summary.length > 600) errors.push(`${where}: profile summary over 600 characters`);
+    if (!p.sources?.length) errors.push(`${where}: profile needs sources (the pages it was read from)`);
+    if (!p.evidenceIds?.length) errors.push(`${where}: profile needs evidenceIds or it is stripped`);
+    if (!p.enrichedAt) errors.push(`${where}: profile needs enrichedAt`);
+    for (const k of ["services", "serviceAreas", "hours", "people"]) if (p[k] !== undefined && !(Array.isArray(p[k]) && p[k].every((x) => typeof x === "string" && x.length <= 120))) errors.push(`${where}: profile.${k} must be a list of short strings`);
+  }
+  if (r?.verification?.status === "owner_claimed" && !r.verification.ownerParticipated) {
+    errors.push(`${where}: owner_claimed needs ownerParticipated: true`);
   }
 };
 

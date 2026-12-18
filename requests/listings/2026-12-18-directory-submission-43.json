@@ -1,0 +1,47 @@
+{
+  "batch": "2026-12-18-directory-submission-43",
+  "source": "Directory contact submission #43 (2026-12-18 15:37:36), prepared in CloseCraft",
+  "checkedAt": "2026-12-18T15:39:55.757Z",
+  "listings": [
+    {
+      "submissionId": 43,
+      "tier": "basic",
+      "mode": "patch",
+      "shard": "eugene__health-wellness",
+      "record": {
+        "slug": "movement-improvement-massage",
+        "title": "Movement Improvement Massage",
+        "address": "2896 Crescent Ave Ste 106, Eugene, OR 97408",
+        "phone": "(541) 514-4819",
+        "website": "https://massage-eugene.com/",
+        "websiteValidation": {
+          "url": "https://massage-eugene.com/",
+          "relationship": "official_website",
+          "resolutionStatus": "confirmed",
+          "lastCheckedAt": "2026-12-18T15:39:55.715Z",
+          "confirmationSources": [
+            "site_title_match",
+            "site_phone_match"
+          ],
+          "riskFlags": []
+        },
+        "verification": {
+          "status": "contact_details_checked",
+          "scope": [
+            "business_name",
+            "phone",
+            "address",
+            "website"
+          ],
+          "method": "The business asked to be listed through our contact form. We loaded massage-eugene.com in a browser on December 18, 2026 and confirmed it names the business and shows its phone number.",
+          "verifiedAt": "2026-12-18T07:39:55-08:00",
+          "ownerParticipated": true,
+          "evidenceIds": [
+            "d1:contact_submissions/43",
+            "web:massage-eugene.com@2026-12-18"
+          ]
+        }
+      }
+    }
+  ]
+}

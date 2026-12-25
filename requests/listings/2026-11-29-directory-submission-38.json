@@ -1,7 +1,7 @@
 {
   "batch": "2026-11-29-directory-submission-38",
   "source": "Directory contact submission #38 (2026-11-29 13:41:18), prepared in CloseCraft",
-  "checkedAt": "2026-12-08T23:32:59.284Z",
+  "checkedAt": "2026-12-25T11:46:58.289Z",
   "listings": [
     {
       "submissionId": 38,
@@ -13,18 +13,63 @@
         "title": "Oregon Glass Window Washing",
         "address": "3837 W 11th Ave A, Eugene, OR 97402",
         "phone": "(541) 900-0188",
-        "email": "oregonglassww@citationinbox.com",
         "website": "https://www.oregonglasswindow.com/",
         "websiteValidation": {
           "url": "https://www.oregonglasswindow.com/",
           "relationship": "official_website",
           "resolutionStatus": "confirmed",
-          "lastCheckedAt": "2026-12-08T23:32:59.275Z",
+          "lastCheckedAt": "2026-12-25T11:46:32.640Z",
           "confirmationSources": [
-            "site_title_match",
-            "site_phone_match"
+            "rendered_site_names_business",
+            "rendered_site_shows_phone"
           ],
           "riskFlags": []
+        },
+        "profile": {
+          "summary": "Oregon Glass Window Washing is located at 3837 W 11th Ave A, Eugene, OR 97402. It cleans windows inside and outside, along with frames, sills, and screens, and also offers gutter cleaning, solar panel cleaning, and Christmas light installation. Service areas include Eugene, Springfield, and Junction City, with regular monthly, quarterly, or bi-annual cleaning plans available.",
+          "services": [
+            "Window Cleaning",
+            "Inside and outside window cleaning",
+            "Window frame and sill cleaning",
+            "Screen cleaning",
+            "Gutter Cleaning",
+            "Solar Panel Cleaning",
+            "Christmas Light Installation",
+            "Weather-proof window treatment",
+            "Regular cleaning plans (monthly, quarterly, bi-annual)",
+            "Hard water removal"
+          ],
+          "serviceAreas": [
+            "Eugene",
+            "Springfield",
+            "Coburg",
+            "Junction City",
+            "Creswell",
+            "Fairmount",
+            "Laurel Hill Valley",
+            "South Hills",
+            "Crest Drive",
+            "Cal Young"
+          ],
+          "hours": [],
+          "people": [],
+          "social": [
+            {
+              "network": "Facebook",
+              "url": "https://www.facebook.com/p/Oregon-glass-61559715150281/"
+            }
+          ],
+          "sources": [
+            "https://www.oregonglasswindow.com/",
+            "https://www.oregonglasswindow.com/about",
+            "https://www.oregonglasswindow.com/contact",
+            "https://www.oregonglasswindow.com/blog/how-oregons-rainy-season-affects-your-windows",
+            "https://www.oregonglasswindow.com/window-cleaning"
+          ],
+          "evidenceIds": [
+            "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/oregon-glass-window-washing/20261225T114632Z/manifest.json"
+          ],
+          "enrichedAt": "2026-12-25T11:46:32.640Z"
         },
         "verification": {
           "status": "contact_details_checked",
@@ -34,12 +79,13 @@
             "address",
             "website"
           ],
-          "method": "Owner listing request via the directory contact form (submission 38, 2026-11-29 13:41:18); website resolved and names the business. Prepared in CloseCraft for operator review.",
-          "verifiedAt": "2026-12-08T23:32:59.284Z",
+          "method": "The business asked to be listed through our contact form. We loaded oregonglasswindow.com in a browser on December 25, 2026 and confirmed it names the business and shows its phone number.",
+          "verifiedAt": "2026-12-25T03:46:58-08:00",
           "ownerParticipated": true,
           "evidenceIds": [
             "d1:contact_submissions/38",
-            "web:oregonglasswindow.com@2026-12-08"
+            "web:oregonglasswindow.com@2026-12-25",
+            "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/oregon-glass-window-washing/20261225T114632Z/manifest.json"
           ]
         }
       }

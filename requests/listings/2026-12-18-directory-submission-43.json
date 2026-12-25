@@ -1,6 +1,6 @@
 {
   "batch": "2026-12-18-directory-submission-43",
-  "source": "Directory contact submission #43 (2026-12-18 15:37:36), prepared in CloseCraft",
+  "source": "Directory contact submissions #43 (2026-12-18) & #46 (2026-12-24), prepared in CloseCraft",
   "checkedAt": "2026-12-25T11:47:54.467Z",
   "listings": [
     {
@@ -45,7 +45,8 @@
             "Eugene, Oregon"
           ],
           "hours": [
-            "Mon–Thu: 9am–2:30pm"
+            "Monday–Thursday: 9:00 AM–2:30 PM",
+            "Friday–Sunday: Closed"
           ],
           "people": [
             "Josh Pugh, LMT · Owner & Lead Therapist"
@@ -76,6 +77,7 @@
           "ownerParticipated": true,
           "evidenceIds": [
             "d1:contact_submissions/43",
+            "d1:contact_submissions/46",
             "web:massage-eugene.com@2026-12-25",
             "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/movement-improvement-massage/20261225T114731Z/manifest.json"
           ]

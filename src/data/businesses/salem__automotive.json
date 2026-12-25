@@ -1102,5 +1102,94 @@
     "website": "https://www.westcoastcarsales.com/",
     "googleUrl": "https://www.google.com/maps/place/West+Coast+Car+Sales/@44.9184385,-123.1813315,12z/data=!4m11!1m3!2m2!1sUsed+Car+Dealerships+Salem+Oregon!6e6!3m6!1s0x54bfff41711ab0c1:0xac5452adbdcd855a!8m2!3d44.9670516!4d-123.0081335!15sCiFVc2VkIENhciBEZWFsZXJzaGlwcyBTYWxlbSBPcmVnb25aIyIhdXNlZCBjYXIgZGVhbGVyc2hpcHMgc2FsZW0gb3JlZ29ukgEKY2FyX2RlYWxlcpoBI0NoWkRTVWhOTUc5blMwVkpRMEZuU1VSUU1sbHFkMHQzRUFF4AEA-gEECAAQRw!16s%2Fg%2F11qzc8h8jb?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D",
     "claimed": true
+  },
+  {
+    "slug": "alpha-wolf-decals-llc",
+    "title": "Alpha Wolf Decals, LLC",
+    "address": "3625 Kashmir Way SE, Salem, OR 97317",
+    "phone": "(971) 388-0489",
+    "category": "Vehicle Wraps & Auto Customization",
+    "website": "https://alphawolfdecals.com/",
+    "websiteValidation": {
+      "url": "https://alphawolfdecals.com/",
+      "relationship": "official_website",
+      "resolutionStatus": "confirmed",
+      "lastCheckedAt": "2026-12-25T11:47:58.293Z",
+      "confirmationSources": [
+        "rendered_site_names_business",
+        "rendered_site_shows_phone"
+      ],
+      "riskFlags": []
+    },
+    "profile": {
+      "summary": "Alpha Wolf Decals, LLC offers vehicle wraps, paint protection film, window tint, storefronts, and custom decals at 3625 Kashmir Way SE, Salem, OR 97317. The shop designs, prints, and installs in-house for businesses and vehicle owners in Salem, Keizer, Albany, Corvallis, and across the Willamette Valley.",
+      "services": [
+        "Commercial wraps and fleet graphics",
+        "Color change wraps",
+        "Paint protection film",
+        "Color change paint protection film",
+        "Vehicle window tint",
+        "Flat glass tint",
+        "Storefronts and signage",
+        "Custom decals",
+        "Banners",
+        "Apparel",
+        "DTF printing and embroidery",
+        "Window perforated decals"
+      ],
+      "serviceAreas": [
+        "Salem, Oregon",
+        "Keizer",
+        "Albany",
+        "Corvallis",
+        "Willamette Valley"
+      ],
+      "hours": [
+        "Mon–Fri 8:00 AM–5:00 PM PT"
+      ],
+      "people": [],
+      "social": [
+        {
+          "network": "Facebook",
+          "url": "https://www.facebook.com/carwrapsalem"
+        },
+        {
+          "network": "Instagram",
+          "url": "https://www.instagram.com/alphawolfdecals"
+        },
+        {
+          "network": "YouTube",
+          "url": "https://www.youtube.com/@AlphaWolfDecals-x3g"
+        }
+      ],
+      "sources": [
+        "https://alphawolfdecals.com/",
+        "https://alphawolfdecals.com/contact-us/",
+        "https://alphawolfdecals.com/services/",
+        "https://alphawolfdecals.com/about/",
+        "https://alphawolfdecals.com/commercial-wraps-salem-oregon/"
+      ],
+      "evidenceIds": [
+        "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/alpha-wolf-decals-llc/20261225T114758Z/manifest.json"
+      ],
+      "enrichedAt": "2026-12-25T11:47:58.293Z"
+    },
+    "verification": {
+      "status": "contact_details_checked",
+      "scope": [
+        "business_name",
+        "phone",
+        "address",
+        "website"
+      ],
+      "method": "The business asked to be listed through our contact form. We loaded alphawolfdecals.com in a browser on December 25, 2026 and confirmed it names the business and shows its phone number.",
+      "verifiedAt": "2026-12-25T03:48:33-08:00",
+      "ownerParticipated": true,
+      "evidenceIds": [
+        "d1:contact_submissions/44",
+        "web:alphawolfdecals.com@2026-12-25",
+        "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/alpha-wolf-decals-llc/20261225T114758Z/manifest.json"
+      ]
+    }
   }
 ]

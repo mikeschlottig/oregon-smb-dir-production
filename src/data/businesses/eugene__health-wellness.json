@@ -386,14 +386,82 @@
   {
     "slug": "movement-improvement-massage",
     "title": "Movement Improvement Massage",
-    "address": "1011 Valley River Way #106, Eugene, OR 97401",
-    "phone": "(541) 5144819",
+    "address": "2896 Crescent Ave Ste 106, Eugene, OR 97408",
+    "phone": "(541) 514-4819",
     "rating": 4.9,
     "reviews": 162,
     "category": "Massage therapist",
     "website": "https://massage-eugene.com/",
     "googleUrl": "https://www.google.com/maps/place/Movement+Improvement+Massage/@44.0545096,-123.1000164,13z/data=!4m11!1m3!2m2!1sMassage+Therapists+Eugene+Oregon!6e1!3m6!1s0x54c0e15735043831:0x7ccae244fbff1e7!8m2!3d44.067724!4d-123.101878!15sCiBNYXNzYWdlIFRoZXJhcGlzdHMgRXVnZW5lIE9yZWdvbloiIiBtYXNzYWdlIHRoZXJhcGlzdHMgZXVnZW5lIG9yZWdvbpIBEW1hc3NhZ2VfdGhlcmFwaXN0mgEjQ2haRFNVaE5NRzluUzBWSlEwRm5TVU5pWjNCUVIxZEJFQUXgAQD6AQUIvAMQRA!16s%2Fg%2F11n94mdy28?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D",
-    "claimed": true
+    "claimed": true,
+    "websiteValidation": {
+      "url": "https://massage-eugene.com/",
+      "relationship": "official_website",
+      "resolutionStatus": "confirmed",
+      "lastCheckedAt": "2026-12-25T11:47:31.896Z",
+      "confirmationSources": [
+        "rendered_site_names_business",
+        "rendered_site_shows_phone"
+      ],
+      "riskFlags": []
+    },
+    "profile": {
+      "summary": "Movement Improvement Massage is a therapeutic massage practice at 2896 Crescent Ave Ste 106, Eugene, OR 97408. Each session starts with a movement assessment, then may include deep tissue work, myofascial release, cupping, hot stone, and percussion therapy. It also offers sports recovery, pain-focused massage, and workers' comp and auto accident (PIP) massage.",
+      "services": [
+        "Deep Tissue Massage",
+        "Myofascial Release",
+        "Cupping Therapy",
+        "Movement Screen",
+        "Cold + Heat Therapy",
+        "Sports Recovery Massage",
+        "Neck & Shoulder Pain Massage",
+        "Lower Back Pain Massage",
+        "Tech Neck & Posture Massage",
+        "Chronic Pain Massage",
+        "Auto Accident (PIP) Massage",
+        "Workers' Comp Massage"
+      ],
+      "serviceAreas": [
+        "Eugene, Oregon"
+      ],
+      "hours": [
+        "Monday–Thursday: 9:00 AM–2:30 PM",
+        "Friday–Sunday: Closed"
+      ],
+      "people": [
+        "Josh Pugh, LMT · Owner & Lead Therapist"
+      ],
+      "social": [],
+      "sources": [
+        "https://massage-eugene.com/",
+        "https://massage-eugene.com/about",
+        "https://massage-eugene.com/terms-of-service",
+        "https://massage-eugene.com/book-now",
+        "https://massage-eugene.com/neck-shoulder-pain-massage-eugene"
+      ],
+      "evidenceIds": [
+        "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/movement-improvement-massage/20261225T114731Z/manifest.json"
+      ],
+      "enrichedAt": "2026-12-25T11:47:31.896Z"
+    },
+    "verification": {
+      "status": "contact_details_checked",
+      "scope": [
+        "business_name",
+        "phone",
+        "address",
+        "website"
+      ],
+      "method": "The business asked to be listed through our contact form. We loaded massage-eugene.com in a browser on December 25, 2026 and confirmed it names the business and shows its phone number.",
+      "verifiedAt": "2026-12-25T03:47:54-08:00",
+      "ownerParticipated": true,
+      "evidenceIds": [
+        "d1:contact_submissions/43",
+        "d1:contact_submissions/46",
+        "web:massage-eugene.com@2026-12-25",
+        "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/movement-improvement-massage/20261225T114731Z/manifest.json"
+      ]
+    }
   },
   {
     "slug": "mend-therapeutic-massage",

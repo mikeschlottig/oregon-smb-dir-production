@@ -2554,5 +2554,86 @@
     "website": "https://usmapiqs.org/details/harding-electric-inc-ChIJdXx",
     "googleUrl": "https://www.google.com/maps/place/Harding+Electric+Inc/@44.234104,-123.8105863,10z/data=!4m10!1m2!2m1!1sElectricians+Eugene+Oregon!3m6!1s0x54c11ec46b4e7c75:0x3ed09d3c83e3f712!8m2!3d44.0237229!4d-123.1405007!15sChpFbGVjdHJpY2lhbnMgRXVnZW5lIE9yZWdvbpIBC2VsZWN0cmljaWFu4AEA!16s%2Fg%2F1261_1ls2?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D",
     "claimed": true
+  },
+  {
+    "slug": "oregon-glass-window-washing",
+    "title": "Oregon Glass Window Washing",
+    "address": "3837 W 11th Ave A, Eugene, OR 97402",
+    "phone": "(541) 900-0188",
+    "website": "https://www.oregonglasswindow.com/",
+    "websiteValidation": {
+      "url": "https://www.oregonglasswindow.com/",
+      "relationship": "official_website",
+      "resolutionStatus": "confirmed",
+      "lastCheckedAt": "2026-12-25T11:46:32.640Z",
+      "confirmationSources": [
+        "rendered_site_names_business",
+        "rendered_site_shows_phone"
+      ],
+      "riskFlags": []
+    },
+    "profile": {
+      "summary": "Oregon Glass Window Washing is located at 3837 W 11th Ave A, Eugene, OR 97402. It cleans windows inside and outside, along with frames, sills, and screens, and also offers gutter cleaning, solar panel cleaning, and Christmas light installation. Service areas include Eugene, Springfield, and Junction City, with regular monthly, quarterly, or bi-annual cleaning plans available.",
+      "services": [
+        "Window Cleaning",
+        "Inside and outside window cleaning",
+        "Window frame and sill cleaning",
+        "Screen cleaning",
+        "Gutter Cleaning",
+        "Solar Panel Cleaning",
+        "Christmas Light Installation",
+        "Weather-proof window treatment",
+        "Regular cleaning plans (monthly, quarterly, bi-annual)",
+        "Hard water removal"
+      ],
+      "serviceAreas": [
+        "Eugene",
+        "Springfield",
+        "Coburg",
+        "Junction City",
+        "Creswell",
+        "Fairmount",
+        "Laurel Hill Valley",
+        "South Hills",
+        "Crest Drive",
+        "Cal Young"
+      ],
+      "hours": [],
+      "people": [],
+      "social": [
+        {
+          "network": "Facebook",
+          "url": "https://www.facebook.com/p/Oregon-glass-61559715150281/"
+        }
+      ],
+      "sources": [
+        "https://www.oregonglasswindow.com/",
+        "https://www.oregonglasswindow.com/about",
+        "https://www.oregonglasswindow.com/contact",
+        "https://www.oregonglasswindow.com/blog/how-oregons-rainy-season-affects-your-windows",
+        "https://www.oregonglasswindow.com/window-cleaning"
+      ],
+      "evidenceIds": [
+        "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/oregon-glass-window-washing/20261225T114632Z/manifest.json"
+      ],
+      "enrichedAt": "2026-12-25T11:46:32.640Z"
+    },
+    "verification": {
+      "status": "contact_details_checked",
+      "scope": [
+        "business_name",
+        "phone",
+        "address",
+        "website"
+      ],
+      "method": "The business asked to be listed through our contact form. We loaded oregonglasswindow.com in a browser on December 25, 2026 and confirmed it names the business and shows its phone number.",
+      "verifiedAt": "2026-12-25T03:46:58-08:00",
+      "ownerParticipated": true,
+      "evidenceIds": [
+        "d1:contact_submissions/38",
+        "web:oregonglasswindow.com@2026-12-25",
+        "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/oregon-glass-window-washing/20261225T114632Z/manifest.json"
+      ]
+    }
   }
 ]

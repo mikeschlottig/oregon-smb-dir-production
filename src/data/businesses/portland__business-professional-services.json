@@ -677,5 +677,69 @@
       ],
       "riskFlags": []
     }
+  },
+  {
+    "slug": "obm-engineering-inc",
+    "title": "OBM Engineering Inc.",
+    "address": "Hillsboro, OR",
+    "email": "contact@obmengineering.com",
+    "category": "Contract Manufacturing & Precision Machining",
+    "website": "https://obmengineering.com/",
+    "websiteValidation": {
+      "url": "https://obmengineering.com/",
+      "relationship": "official_website",
+      "resolutionStatus": "confirmed",
+      "lastCheckedAt": "2026-12-25T11:48:36.982Z",
+      "confirmationSources": [
+        "rendered_site_names_business"
+      ],
+      "riskFlags": []
+    },
+    "profile": {
+      "summary": "OBM Engineering Inc. is a machining and fabrication shop in Hillsboro, OR. It cuts, forms, welds, and powder-coats brackets and assemblies, machines components to customer drawings, and makes rollers in metal, polyurethane, and rubber. The shop also offers gear hobbing, laser and waterjet cutting, plastic injection molding, and short runs and repeat orders.",
+      "services": [
+        "Rollers",
+        "Machining",
+        "Gear hobbing",
+        "Cutting and fabrication",
+        "Laser cutting",
+        "Waterjet cutting",
+        "Forming",
+        "Welding",
+        "Industrial blade and cutter manufacturing",
+        "Plastic injection molding",
+        "Powder coating",
+        "Production and overflow support"
+      ],
+      "serviceAreas": [],
+      "hours": [],
+      "people": [],
+      "social": [],
+      "sources": [
+        "https://obmengineering.com"
+      ],
+      "evidenceIds": [
+        "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/obm-engineering-inc/20261225T114836Z/manifest.json"
+      ],
+      "enrichedAt": "2026-12-25T11:48:36.982Z"
+    },
+    "verification": {
+      "status": "owner_claimed",
+      "scope": [
+        "business_name",
+        "address",
+        "website",
+        "ownership"
+      ],
+      "method": "The business asked to claim this listing through our contact form and confirmed an email address on its own website's domain. We loaded obmengineering.com in a browser on December 25, 2026 and confirmed it names the business.",
+      "verifiedAt": "2026-12-25T03:48:50-08:00",
+      "ownerParticipated": true,
+      "evidenceIds": [
+        "d1:contact_submissions/45",
+        "web:obmengineering.com@2026-12-25",
+        "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/obm-engineering-inc/20261225T114836Z/manifest.json",
+        "d1:contact_submissions/45#email_verified"
+      ]
+    }
   }
 ]

@@ -1,0 +1,82 @@
+{
+  "batch": "2026-12-09-directory-submission-40",
+  "source": "Directory contact submission #40 (2026-12-09 18:26:12), prepared in CloseCraft",
+  "checkedAt": "2026-12-25T11:47:27.864Z",
+  "listings": [
+    {
+      "submissionId": 40,
+      "tier": "basic",
+      "mode": "patch",
+      "shard": "corvallis__construction-home-services",
+      "record": {
+        "slug": "valley-roof-care",
+        "title": "Valley Roof Care",
+        "phone": "(541) 207-0530",
+        "website": "https://valleyroofcare.com/",
+        "websiteValidation": {
+          "url": "https://valleyroofcare.com/",
+          "relationship": "official_website",
+          "resolutionStatus": "confirmed",
+          "lastCheckedAt": "2026-12-25T11:47:02.813Z",
+          "confirmationSources": [
+            "rendered_site_names_business",
+            "rendered_site_shows_phone"
+          ],
+          "riskFlags": []
+        },
+        "profile": {
+          "summary": "Valley Roof Care is a gutter cleaning service based in Corvallis, Oregon. It also offers roof cleaning, moss removal and treatment, gutter repair, pressure washing and house soft washing, and roof replacement. The company serves Corvallis, Philomath, Albany, Lebanon, and the Willamette Valley.",
+          "services": [
+            "Roof Cleaning",
+            "Roof Moss Removal and Treatment",
+            "Gutter Cleaning",
+            "Gutter Repair",
+            "Pressure Washing and House Soft Washing",
+            "Roof Replacement"
+          ],
+          "serviceAreas": [
+            "Corvallis",
+            "Philomath",
+            "Albany",
+            "Lebanon",
+            "Willamette Valley"
+          ],
+          "hours": [],
+          "people": [
+            "Joel Palmer, Founder and Owner"
+          ],
+          "social": [],
+          "sources": [
+            "https://valleyroofcare.com/",
+            "https://valleyroofcare.com/services",
+            "https://valleyroofcare.com/our-process",
+            "https://valleyroofcare.com/about",
+            "https://valleyroofcare.com/contact"
+          ],
+          "evidenceIds": [
+            "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/valley-roof-care/20261225T114702Z/manifest.json"
+          ],
+          "enrichedAt": "2026-12-25T11:47:02.813Z"
+        },
+        "verification": {
+          "status": "owner_claimed",
+          "scope": [
+            "business_name",
+            "phone",
+            "website",
+            "ownership"
+          ],
+          "method": "The business asked to claim this listing through our contact form and confirmed an email address on its own website's domain. We loaded valleyroofcare.com in a browser on December 25, 2026 and confirmed it names the business and shows its phone number.",
+          "verifiedAt": "2026-12-25T03:47:27-08:00",
+          "ownerParticipated": true,
+          "evidenceIds": [
+            "d1:contact_submissions/40",
+            "web:valleyroofcare.com@2026-12-25",
+            "r2:leverage360-evidence/directory-verification/oregonsmbdirectory/valley-roof-care/20261225T114702Z/manifest.json",
+            "d1:contact_submissions/40#email_verified"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -505,3 +505,14 @@ G. Proof: astro check 0/0; build gates C01–C18 0 failures + search checks pass
       → `directory claim --id 41`. #42: owner (Drew) must confirm from the business domain or Mike overrides.
 - [ ] P21.7 Listings without rebuilds + Astro 7: `docs/LISTINGS-WITHOUT-REBUILDS-AND-ASTRO-7_V-0.01.md` (Phase A needs no
       decision; Phase B — D1 as listing source of truth — is Mike's call)
+
+## P22 — MCP server for AI assistants, phase 1 (2026-12-29, Mike approved the build; deploying is a separate yes)
+- [x] P22.1 `mcp/`: separate read-only Worker `oregonsmbdirectory-mcp` with its own package.json (MCP SDK needs Zod 4,
+      the site has Zod 3). Tools: find_businesses, get_business, compare_businesses, get_city_snapshot. See mcp/README.md
+- [x] P22.2 Listings are read at build time through `getBusinesses()`, so the publication gates apply unchanged
+- [x] P22.3 The one change to the site's own files: `mcp` added to `exclude` in tsconfig.json, so `astro check` skips it
+- [x] P22.4 Proof: 13 unit and 41 end-to-end tests pass; 9,432 listings compared field by field with this branch's
+      dist/index.json, 0 differences; full site build passes (H39)
+- [ ] P22.5 Deploy `mcp.oregonsmbdirectory.com` (Mike's yes needed), then `pnpm run compare:site` against the live site
+- [ ] P22.6 Try the cards in Claude, ChatGPT and Gemini. Needs P22.5
+- [ ] P22.7 A2UI pilot on the comparison view: separate, later

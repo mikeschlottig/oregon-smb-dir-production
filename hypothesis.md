@@ -703,3 +703,16 @@ Reality:
 - Not predicted: the documented build/deploy wrappers could not run on the Mac (nvm only; BSD date has no -I). Fixed.
 - Diff → why: I typechecked the new code in CloseCraft (strict) but never ran astro check on the directory before the
   build. Lesson: run `astro check` right after a template edit, not at the end.
+
+## H39 — MCP server in its own folder (P22) — CLOSED for the build, OPEN for the deploy
+Written after the first tests passed and before the full site build finished, not before the work began.
+Prediction:
+- The site build is unaffected: astro check 0 errors, build gates 0 failures, no shard or page source changed.
+- The server's 9,432 listings equal /index.json on name, city, industry, category, address, phone, website and rating.
+Reality:
+- ✔ Full build passed: astro check 0 errors, 0 warnings; 10,542 pages; build gates and search checks 0 failures.
+  No file under src/ changed.
+- ✔ compare-with-site.mjs against dist/index.json: 9,432 compared, 0 differences.
+- Not predicted: the phone tests first ran at 980 px wide, because the test host page had no viewport tag. Fixed; the
+  no-sideways-scrolling checks now run at phone width.
+- Not predicted: axe failed eight checks for call and website links whose spoken name did not contain the visible text. Fixed.

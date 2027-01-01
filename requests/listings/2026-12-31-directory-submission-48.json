@@ -1,0 +1,49 @@
+{
+  "batch": "2026-12-31-directory-submission-48",
+  "source": "Directory contact submission #48 (2026-12-31 17:05:59), prepared in CloseCraft",
+  "checkedAt": "2027-01-01T01:31:36.990Z",
+  "listings": [
+    {
+      "submissionId": 48,
+      "tier": "basic",
+      "mode": "add",
+      "shard": "portland__construction-home-services",
+      "record": {
+        "slug": "nw-skyline-drywall-portland-construction-solutions",
+        "title": "NW Skyline Drywall - Portland Construction Solutions",
+        "address": "Portland, OR",
+        "phone": "(503) 744-9131",
+        "email": "nwskylinedrywall@gmail.com",
+        "category": "Drywall contractor",
+        "website": "https://nwskylinedrywall.com/",
+        "websiteValidation": {
+          "url": "https://nwskylinedrywall.com/",
+          "relationship": "official_website",
+          "resolutionStatus": "confirmed",
+          "lastCheckedAt": "2027-01-01T01:31:36.792Z",
+          "confirmationSources": [
+            "site_title_match",
+            "site_phone_match"
+          ],
+          "riskFlags": []
+        },
+        "verification": {
+          "status": "contact_details_checked",
+          "scope": [
+            "business_name",
+            "phone",
+            "address",
+            "website"
+          ],
+          "method": "The business asked to be listed through our contact form. We loaded nwskylinedrywall.com in a browser on December 31, 2026 and confirmed it names the business and shows its phone number.",
+          "verifiedAt": "2026-12-31T17:31:36-08:00",
+          "ownerParticipated": true,
+          "evidenceIds": [
+            "d1:contact_submissions/48",
+            "web:nwskylinedrywall.com@2026-12-31"
+          ]
+        }
+      }
+    }
+  ]
+}

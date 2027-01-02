@@ -607,3 +607,11 @@ curl -s https://oregonsmbdirectory.com/city/<city>/<industry>/<slug>/ | grep -c 
   merge → `capture_live` → `notify_owner`); the PR batch follows §2.1 and this guide.
 - **Email rule:** a request's sender address is never published; only an email the request labels as public.
 - **Build:** `scripts/build-bg.sh` and `deploy-bg.sh` now find Node 22.22.2 through nvm or fnm.
+
+### 2026-12-29 — MCP server for AI assistants (`mcp/`)
+- **Added** `mcp/`, a separate read-only Worker that answers from the same published listings (`getBusinesses()`).
+  Not deployed yet. How it works and how to check it: `mcp/README.md`.
+- **Listing edits do not change:** same shards, same batches. Once `mcp/` is live, a listing change reaches assistants
+  when that Worker is deployed again.
+- **New city, industry or service category slug:** the `mcp/` build stops if `INDUSTRIES` in
+  `mcp/src/contracts/directory.ts` no longer matches `src/data/industries.ts`. Cities are picked up automatically.

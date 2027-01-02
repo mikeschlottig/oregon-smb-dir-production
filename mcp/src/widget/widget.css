@@ -1,0 +1,34 @@
+/* Colors come from the site's src/styles/tokens.css. No web fonts: assistants block outside requests. */
+:root { --bg: #fff; --ink: #1a3329; --muted: #506e60; --line: #dde4dc; --action: #2a6049; --on-action: #fff; --focus: #b05526; color-scheme: light; }
+:root[data-theme='dark'] { --bg: #14211b; --ink: #f4f1eb; --muted: #b7cabf; --line: #3a5045; --action: #d4e8df; --on-action: #1a3329; --focus: #f0c4a0; color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { padding: 16px; font: 1.125rem/1.5 Inter, system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+h2 { font-size: 1.375rem; line-height: 1.3; }
+h2:focus { outline: none; }
+h3 { font-size: 1.25rem; line-height: 1.3; overflow-wrap: anywhere; }
+a { color: inherit; text-underline-offset: 3px; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:is(a, button):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.results { list-style: none; }
+.results li { margin-top: 12px; }
+.card { padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
+.card h3 { margin-bottom: 4px; }
+.rating { font-weight: 700; }
+.note { margin-top: 12px; color: var(--muted); }
+.status:not(:empty) { margin-top: 12px; font-weight: 700; }
+.fallback { align-self: center; font-weight: 700; overflow-wrap: anywhere; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 16px; font-weight: 700;
+  text-decoration: none; border: 1px solid var(--action); border-radius: 4px; }
+.btn--primary, .btn[aria-pressed='true'] { background: var(--action); color: var(--on-action); }
+.btn[aria-pressed='true']::before { content: '✓'; margin-right: 8px; }
+
+.compare { width: 100%; font-size: 1rem; margin-top: 12px; border-collapse: collapse; table-layout: fixed; }
+.compare :is(th, td) { padding: 8px 8px 8px 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.compare .row-label { padding-bottom: 0; border-top: 1px solid var(--line); color: var(--muted); font-weight: 400; }
+.compare a { display: inline-block; min-height: 24px; }
